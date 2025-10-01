@@ -1,0 +1,81 @@
+<div class="card my-4">
+    <div class="card-header">
+        Add New Investment
+    </div>
+    <div class="card-body">
+        @if(!showReview){
+        <form [formGroup]="investmentForm" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+                <label for="assetType" class="form-label">Asset Type</label>
+                <input type="text" class="form-control" id="assetType" formControlName="assetType"
+                    placeholder="e.g., Stock, Bond, Crypto">
+                @if (investmentForm.get('assetType')?.invalid && (investmentForm.get('assetType')?.dirty ||
+                investmentForm.get('assetType')?.touched)) {
+                <div class="text-danger">
+                    Asset Type is required.
+                </div>
+                }
+            </div>
+            <div class="mb-3">
+                <label for="quantity" class="form-label">Quantity</label>
+                <input type="number" class="form-control" id="quantity" formControlName="quantity"
+                    placeholder="e.g., 10, 0.5">
+                @if (investmentForm.get('quantity')?.invalid && (investmentForm.get('quantity')?.dirty ||
+                investmentForm.get('quantity')?.touched)) {
+
+                <div class="text-danger">
+                    Quantity is required and must be greater than 0.
+                </div>
+                }
+            </div>
+            <div class="mb-3">
+                <label for="purchasePrice" class="form-label">Purchase Price</label>
+                <input type="number" class="form-control" id="purchasePrice" formControlName="purchasePrice"
+                    placeholder="e.g., 150.75">
+
+                @if (investmentForm.get('purchasePrice')?.invalid && (investmentForm.get('purchasePrice')?.dirty ||
+                investmentForm.get('purchasePrice')?.touched)) {
+
+                <div class="text-danger">
+                    Purchase Price is required and must be greater than 0.
+                </div>
+                }
+            </div>
+            <div class="mb-3">
+                <label for="purchaseDate" class="form-label">Purchase Date</label>
+                <input type="date" class="form-control" id="purchaseDate" formControlName="purchaseDate">
+                @if (investmentForm.get('purchaseDate')?.invalid && (investmentForm.get('purchaseDate')?.dirty ||
+                investmentForm.get('purchaseDate')?.touched)) {
+                <div class="text-danger">
+                    Purchase Date is required.
+                </div>
+
+                }
+            </div>
+            <button type="submit" class="btn btn-success" [disabled]="investmentForm.invalid">Review Investment</button>
+        </form>
+        }
+        @if (showReview) {
+        <div>
+            <h4>Review Your Investment</h4>
+            <ul class="list-group mb-3">
+                <li class="list-group-item"><strong>Asset Type:</strong> {{ investmentForm.get('assetType')?.value }}
+                </li>
+                <li class="list-group-item"><strong>Quantity:</strong> {{ investmentForm.get('quantity')?.value }}</li>
+                <li class="list-group-item"><strong>Purchase Price:</strong> {{
+                    investmentForm.get('purchasePrice')?.value | currency }}</li>
+                <li class="list-group-item"><strong>Purchase Date:</strong> {{ investmentForm.get('purchaseDate')?.value
+                    | date }}</li>
+            </ul>
+            <button type="button" class="btn btn-primary me-2" (click)="confirmSubmission()">Confirm & Add</button>
+            <button type="button" class="btn btn-secondary" (click)="editForm()">Edit</button>
+        </div>
+        }
+        @if (submissionSuccess) {
+        <div class="alert alert-success mt-3" role="alert">
+            {{ submissionMessage }}
+            <button type="button" class="btn btn-link" (click)="resetForm()">Add another investment</button>
+        </div>
+        }
+    </div>
+</div>

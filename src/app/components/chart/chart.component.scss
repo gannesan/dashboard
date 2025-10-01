@@ -1,0 +1,27 @@
+.chart-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.chart {
+  width: 100%;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  padding: 15px;
+  &:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+}
+
+@media (min-width: 1000px) {
+  .chart-container {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-around;
+  }
+  .chart {
+    flex: 1 1 45%;
+    max-width: 50%;
+  }
+}

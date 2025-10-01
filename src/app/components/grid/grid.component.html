@@ -1,0 +1,22 @@
+<div class="container py-4 my-4">
+  <h2>Investment Details</h2>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th></th>
+        <th>Investment Name</th>
+        <th>Amount</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of gridItems; track $index) {
+      <tr>
+        <th>{{ item.id }}</th>
+        <td>{{ item.name }}</td>
+        <td>{{ item.amount }}</td>
+        <td>{{ item.date }}</td>
+      </tr>}
+    </tbody>
+  </table>
+</div>
